@@ -28,8 +28,13 @@ public class payGetWay {
     }
 
 
-
-
+    public void show()
+    {
+        System.out.println(getType());
+        System.out.println(getRetryCount());
+        System.out.println(isEnabled());
+        System.out.println(getTimeOut());
+    }
 
 
 }

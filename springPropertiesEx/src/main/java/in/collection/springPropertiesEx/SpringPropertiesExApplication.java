@@ -13,10 +13,7 @@ public class SpringPropertiesExApplication {
 
 		payGetWay pay = context.getBean(payGetWay.class);
 
-		System.out.println(pay.getType());
-		System.out.println(pay.getRetryCount());
-		System.out.println(pay.isEnabled());
-		System.out.println(pay.getTimeOut());
+		pay.show();
 	}
 
 }
