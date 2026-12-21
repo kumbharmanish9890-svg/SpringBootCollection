@@ -1,20 +1,32 @@
 package in.collection.CURDProject.Entity;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 
 @Entity
 public class Student {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private  long id;
 
-    private int rollNo;
-    private String Name;
+    public long getId() {
+		return id;
+	}
+
+	public void setId(long id) {
+		this.id = id;
+	}
+
+	private int rollNo;
+    private String name;
     private String email;
     private String subject;
     private int age;
 
+    
 
     public int getRollNo() {
         return rollNo;
@@ -25,11 +37,11 @@ public class Student {
     }
 
     public String getName() {
-        return Name;
+        return name;
     }
 
     public void setName(String name) {
-        Name = name;
+        this.name = name;
     }
 
     public String getEmail() {
