@@ -28,8 +28,8 @@ public class StudentController {
                 .body(createdStudent);
     }
     
-    @GetMapping("/get/{id}")
-    public ResponseEntity<Student> getStudent(@PathVariable Long id)
+    @GetMapping("/get")
+    public ResponseEntity<Student> getStudent(@RequestParam("id") Long id)
     {
     	Student studentResp = studentService.getStudent(id);
         if(studentResp == null)
@@ -51,34 +51,32 @@ public class StudentController {
         return ResponseEntity.ok(studentList);
 
     }
-    @PutMapping("/update/{id}")
-    public ResponseEntity<Student> updateStudent(@PathVariable Long id,
-                                                 @RequestBody Student studentReq)
+    @PutMapping("/update")
+    public Student updateStudent(
+            @RequestParam("id") long id,
+            @RequestBody Student student)
     {
-        Student studentResp = studentService.updateStudent(id,studentReq);
+        return studentService.updateStudent(id, student);
+    }
 
-        if(studentResp == null)
+    @DeleteMapping("/delete")
+    public String deleteStudent(@RequestParam("id") long id)
+    {
+        studentService.deleteStudent(id);
+        return "Student deleted successfully";
+    }
+
+    @PatchMapping("/delete-soft")
+    public ResponseEntity<String>  deleteStudentSoftly(@RequestParam Long id)
+    {
+        Boolean isDeleted = studentService.deleteStudentSoftly(id);
+
+        if(!isDeleted)
         {
             return ResponseEntity.notFound().build();
         }
-        return ResponseEntity.ok(studentResp);
-
+        return ResponseEntity.ok("Record deleted");
     }
-
-    @DeleteMapping("/delete/{id}")
-    public ResponseEntity<String> deleteStudent(@PathVariable Long id)
-    {
-        Boolean isDeleled = studentService.deleteStudent(id);
-
-        if(!isDeleled)
-        {
-            return ResponseEntity.notFound().build();
-        }
-
-        return ResponseEntity.ok("Record Deleted");
-    }
-
-
 
 
 }

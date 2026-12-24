@@ -25,6 +25,7 @@ public class Student {
     private String email;
     private String subject;
     private int age;
+    private boolean deleted;
 
     
 
@@ -66,5 +67,13 @@ public class Student {
 
     public void setAge(int age) {
         this.age = age;
+    }
+
+    public boolean isDeleted() {
+        return deleted;
+    }
+
+    public void setDeleted(boolean deleted) {
+        this.deleted = deleted;
     }
 }
